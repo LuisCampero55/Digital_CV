@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luis Daniel Campero Granados | Backend Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              950: '#0b1120',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-blue-600 selection:text-white">
+
+  <!-- Barra de Navegación Fija -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Marca / Terminal Tag -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-500 transition">
+          &lt;/&gt;
+        </span>
+        <span class="font-semibold tracking-tight text-slate-900 dark:text-white text-sm sm:text-base">
+          LuisCampero<span class="text-blue-600 dark:text-blue-400">.dev</span>
+        </span>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" data-i18n="home" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Inicio</a>
+        <a href="#about" data-i18n="about" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Sobre mí</a>
+        <a href="#experience" data-i18n="experienceNav" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Trayectoria</a>
+        <a href="#projects" data-i18n="projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Proyectos</a>
+      </div>
+
+      <!-- Controles: Cambio de Idioma + Tema + Menú Móvil -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Selector de Idioma ES / EN -->
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-es" onclick="setLanguage('es')" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer">
+            ES
+          </button>
+          <button type="button" id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <!-- Botón Tema Claro/Oscuro -->
+        <button type="button" id="theme-toggle" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 transition cursor-pointer">
+          <!-- Icono Sol (visible en modo oscuro) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Icono Luna (visible en modo claro) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Botón Hamburguesa Móvil -->
+        <button type="button" id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+      <a href="#home" data-i18n="home" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Inicio</a>
+      <a href="#about" data-i18n="about" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Sobre mí</a>
+      <a href="#experience" data-i18n="experienceNav" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Trayectoria</a>
+      <a href="#projects" data-i18n="projects" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Proyectos</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECCIÓN HERO -->
+    <section id="home" class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <!-- Decoración sutil de fondo -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[42rem] rounded-full bg-blue-500/10 dark:bg-blue-500/15 blur-3xl"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Columna Principal de Texto -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800/80 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="label">Desarrollador de software / Desarrollador Backend</span>
+            </div>
+
+            <h1 data-i18n="title" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+              ¡Hola! soy Luis Daniel Campero Granados
+            </h1>
+
+            <p data-i18n="subtitle" class="text-lg sm:text-xl font-semibold text-blue-600 dark:text-blue-400 font-mono">
+              Ingeniero en Sistemas
+            </p>
+
+            <p data-i18n="desabout" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Desarrollador de software enfocado en backend, con mas de 2 años de experiencia trabajando en tecnologias como Java, SonarQube, Github, Git, Maven, Mockito, SQL, Xray.
+            </p>
+
+            <!-- Botones de Acción -->
+            <div class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+              <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/20 transition">
+                <span data-i18n="projects">Proyectos</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <!-- Contacto directo por correo + Copiar al portapapeles -->
+              <div class="inline-flex items-center rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <a href="mailto:ll.daniel.ll@hotmail.com" aria-label="Enviar correo a ll.daniel.ll@hotmail.com" class="inline-flex items-center gap-2 px-4 py-3.5 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-mono font-medium transition">
+                  <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>ll.daniel.ll@hotmail.com</span>
+                </a>
+                <button type="button" onclick="copyEmail(this)" data-i18n-title="copyEmailTitle" title="Copiar correo" aria-label="Copiar correo" class="px-3.5 py-3.5 border-l border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer flex items-center gap-1.5 text-xs font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span data-i18n="copyBtn" class="hidden sm:inline">Copiar</span>
+                </button>
+              </div>
+
+              <a href="https://github.com/LuisCampero55/DigitalCV" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold border border-slate-200 dark:border-slate-800 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Perfil Estilo Terminal Backend -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-slate-900 text-slate-100 border border-slate-800 shadow-2xl overflow-hidden">
+              <!-- Barra Superior de Ventana -->
+              <div class="px-4 py-3 bg-slate-850 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <span class="text-xs font-mono text-slate-400">DeveloperProfile.java</span>
+                <span class="text-xs font-mono text-emerald-400">200 OK</span>
+              </div>
+              <!-- Cuerpo JSON / Java -->
+              <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <p class="text-slate-400">// Backend &amp; Enterprise Architecture</p>
+                <p class="mt-2"><span class="text-blue-400">public class</span> <span class="text-amber-300">BackendDeveloper</span> {</p>
+                <div class="pl-4 space-y-1.5 mt-1.5">
+                  <p><span class="text-purple-400">String</span> name = <span class="text-emerald-400">"Luis Daniel Campero"</span>;</p>
+                  <p><span class="text-purple-400">String</span> role = <span class="text-emerald-400">"Backend Developer"</span>;</p>
+                  <p><span class="text-purple-400">String</span> company = <span class="text-emerald-400">"Indra / BBVA"</span>;</p>
+                  <p><span class="text-purple-400">String[]</span> architectures = {<span class="text-emerald-400">"APX"</span>, <span class="text-emerald-400">"ASO"</span>};</p>
+                  <p><span class="text-purple-400">String[]</span> coreStack = {</p>
+                  <p class="pl-4 text-emerald-400">"Java", "SQL", "COBOL", "DB2",</p>
+                  <p class="pl-4 text-emerald-400">"Maven", "Mockito", "SonarQube"</p>
+                  <p>};</p>
+                </div>
+                <p class="mt-1.5">}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE MÍ Y STACK TECNOLÓGICO -->
+    <section id="about" class="py-16 sm:py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">01 // PROFILE</span>
+          <h2 data-i18n="about" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Sobre mí
+          </h2>
+          <p data-i18n="desabout" class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            Desarrollador de software enfocado en backend, con mas de 2 años de experiencia trabajando en tecnologias como Java, SonarQube, Github, Git, Maven, Mockito, SQL, Xray.
+          </p>
+        </div>
+
+        <!-- Badges de Stack Tecnológico -->
+        <div class="mt-10">
+          <h3 data-i18n="stackTitle" class="text-sm font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
+            Tecnologías y Herramientas
+          </h3>
+          <div class="flex flex-wrap gap-2.5 sm:gap-3">
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">Java</span>
+            <span class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-sm font-mono font-medium text-blue-700 dark:text-blue-300">APX</span>
+            <span class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-sm font-mono font-medium text-blue-700 dark:text-blue-300">ASO</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">SQL</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">COBOL</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">JCL</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">DB2</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">Maven</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">Mockito</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">SonarQube</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">Xray</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">Git</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono font-medium text-slate-800 dark:text-slate-200">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN EXPERIENCIA Y EDUCACIÓN (TIMELINE CRONOLÓGICO) -->
+    <section id="experience" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">02 // TIMELINE</span>
+          <h2 data-i18n="experienceTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Experiencia y Educación
+          </h2>
+        </div>
+
+        <div class="relative border-l-2 border-blue-600/30 dark:border-blue-500/30 ml-3 sm:ml-6 space-y-8">
+          <!-- Item 0: Indra Sistemas Mexico -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-100 dark:ring-blue-950"></span>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span data-i18n="timelinetime0" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  2024 - actualidad
+                </span>
+                <span data-i18n="badgeWork" class="text-xs font-mono text-slate-400">EXPERIENCE</span>
+              </div>
+              <h3 data-i18n="timelinetitle0" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Indra Sistemas Mexico
+              </h3>
+              <p data-i18n="timelinedes0" class="mt-1 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                Desarrollador Backend (APX, ASO, Java) en BBVA
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 1: MainFrame Academy -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-100 dark:ring-slate-950"></span>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span data-i18n="timelinetime1" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                  2024
+                </span>
+                <span data-i18n="badgeCert" class="text-xs font-mono text-slate-400">ACADEMY</span>
+              </div>
+              <h3 data-i18n="timelinetitle1" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Academia MainFrame (Cobol, JCL y DB2)
+              </h3>
+              <p data-i18n="timelinedes1" class="mt-1 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                Grupo Trade
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: Ingeniería en Sistemas Computacionales -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span data-i18n="timelinetime2" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  2018-2024
+                </span>
+                <span data-i18n="badgeEdu" class="text-xs font-mono text-slate-400">EDUCATION</span>
+              </div>
+              <h3 data-i18n="timelinetitle2" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Ingeniería en Sistemas Computacionales
+              </h3>
+              <p data-i18n="timelinedes2" class="mt-1 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                Tecnológico de Estudios Superiores de Ecatepec
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: Técnico en Programación -->
+          <div class="relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-100 dark:ring-slate-950"></span>
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-blue-500/40 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span data-i18n="timelinetime3" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                  2014-2017
+                </span>
+                <span data-i18n="badgeEdu" class="text-xs font-mono text-slate-400">EDUCATION</span>
+              </div>
+              <h3 data-i18n="timelinetitle3" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                Técnico en Programación
+              </h3>
+              <p data-i18n="timelinedes3" class="mt-1 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                Colegio de Estudios Científicos y Tecnológicos del Estado de México
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE PROYECTOS -->
+    <section id="projects" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">03 // PORTFOLIO</span>
+          <h2 data-i18n="projects" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Proyectos
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Proyecto 6 (Destacado Empresarial): SMART POS Contracting Process -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-blue-200 dark:border-blue-900/70 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-mono font-bold text-sm">
+                  01
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-mono font-semibold">
+                  APX / ASO
+                </span>
+              </div>
+              <h3 data-i18n="titleP6" class="text-lg font-bold text-slate-900 dark:text-white">
+                Circuito de Contratación SMART POS
+              </h3>
+              <p data-i18n="desP6" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Colaboré en el proyecto del circuito de contratación de una TPV SMART POS trabajando en el Backend en las arquitecturas APX y ASO.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#Java</span>
+              <span>#APX</span>
+              <span>#ASO</span>
+              <span>#BBVA</span>
+            </div>
+          </article>
+
+          <!-- Proyecto 1: CRUD System -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-mono font-bold text-sm">
+                  02
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono">
+                  SQL / Auth
+                </span>
+              </div>
+              <h3 data-i18n="titleP1" class="text-lg font-bold text-slate-900 dark:text-white">
+                Sistema de Gestión CRUD
+              </h3>
+              <p data-i18n="desP1" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Programa de sistema que puede hacer las operaciones CRUD (create, read, update, delete) en una base de datos. Contando con un Login para vendedores.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#CRUD</span>
+              <span>#Database</span>
+              <span>#Login</span>
+            </div>
+          </article>
+
+          <!-- Proyecto 2: Servicio de Paquetería ROMA -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-mono font-bold text-sm">
+                  03
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono">
+                  Web / Tracking
+                </span>
+              </div>
+              <h3 data-i18n="titleP2" class="text-lg font-bold text-slate-900 dark:text-white">
+                Servicio de paquetería ROMA
+              </h3>
+              <p data-i18n="desP2" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Página web sobre un servicio de paquetería con un login para los clientes que pueden realizar búsquedas sobre el estatus de su paquete.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#Web</span>
+              <span>#Logistics</span>
+              <span>#Tracking</span>
+            </div>
+          </article>
+
+          <!-- Proyecto 3: Máquina Expendedora -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-mono font-bold text-sm">
+                  04
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono">
+                  Automaton
+                </span>
+              </div>
+              <h3 data-i18n="titleP3" class="text-lg font-bold text-slate-900 dark:text-white">
+                Máquina expendedora
+              </h3>
+              <p data-i18n="desP3" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Autómata sobre una máquina expendedora donde los clientes compran un producto en el sistema y reciben su producto adquirido y su cambio.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#StateMachine</span>
+              <span>#Logic</span>
+            </div>
+          </article>
+
+          <!-- Proyecto 4: Sistema Automatizado -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-mono font-bold text-sm">
+                  05
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono">
+                  Automation
+                </span>
+              </div>
+              <h3 data-i18n="titleP4" class="text-lg font-bold text-slate-900 dark:text-white">
+                Sistema automatizado
+              </h3>
+              <p data-i18n="desP4" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Sistema web que agiliza las tareas de un Bufete de abogados, además de generar expedientes en un formato establecido.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#WebApp</span>
+              <span>#Documents</span>
+            </div>
+          </article>
+
+          <!-- Proyecto 5: Convertidor números a letras -->
+          <article class="flex flex-col justify-between p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-mono font-bold text-sm">
+                  06
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-xs font-mono">
+                  COBOL
+                </span>
+              </div>
+              <h3 data-i18n="titleP5" class="text-lg font-bold text-slate-900 dark:text-white">
+                Convertidor números a letras
+              </h3>
+              <p data-i18n="desP5" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Prueba final en Cobol donde los números se convierten en palabras para las ventas en un comercio.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#COBOL</span>
+              <span>#Mainframe</span>
+            </div>
+          </article>
+
+          <!-- Proyecto Final: Próximamente / Coming soon -->
+          <article class="md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">
+            <div class="flex items-center gap-4">
+              <span class="w-11 h-11 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-mono font-bold">
+                +
+              </span>
+              <div>
+                <h3 data-i18n="titlePFinal" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  Próximamente
+                </h3>
+                <p data-i18n="desPFinal" class="text-sm text-slate-500 dark:text-slate-400">
+                  Nuevos proyectos.
+                </p>
+              </div>
+            </div>
+            <a href="https://github.com/LuisCampero55" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              github.com/LuisCampero55 &rarr;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p data-i18n="copy" class="font-medium">
+        elaborado por Luis Daniel Campero Granados
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+        <a href="mailto:ll.daniel.ll@hotmail.com" class="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition font-mono text-xs">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>ll.daniel.ll@hotmail.com</span>
+        </a>
+        <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
+        <a href="https://github.com/LuisCampero55/DigitalCV" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition font-mono text-xs">
+          github.com/LuisCampero55/DigitalCV
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notificación Flotante al Copiar Correo -->
+  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-blue-600 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span data-i18n="copiedToast">Correo copiado: ll.daniel.ll@hotmail.com</span>
+  </div>
+
+  <!-- LÓGICA DE TRADUCCIÓN (JSON ES / EN) E INTERACTIVIDAD -->
+  <script>
+    const FULL_NAME = "Luis Daniel Campero Granados";
+    const CONTACT_EMAIL = "ll.daniel.ll@hotmail.com";
+
+    // Diccionario basado exactamente en los JSON proporcionados
+    const translations = {
+      es: {
+        english: "Inglés",
+        spanish: "Español",
+        title: `¡Hola! soy ${FULL_NAME}`,
+        subtitle: "Ingeniero en Sistemas",
+        label: "Desarrollador de software / Desarrollador Backend",
+        about: "Sobre mí",
+        home: "Inicio",
+        experienceNav: "Trayectoria",
+        experienceTitle: "Experiencia y Educación",
+        stackTitle: "Tecnologías y Herramientas",
+        desabout: "Desarrollador de software enfocado en backend, con más de 2 años de experiencia trabajando en tecnologías como Java, SonarQube, Github, Git, Maven, Mockito, SQL, Xray.",
+        projects: "Proyectos",
+        titleP1: "Sistema de Gestión CRUD",
+        desP1: "Programa de sistema que puede hacer las operaciones CRUD (create, read, update, delete) en una base de datos. Contando con un Login para vendedores.",
+        titleP2: "Servicio de paquetería ROMA",
+        desP2: "Página web sobre un servicio de paquetería con un login para los clientes que pueden realizar búsquedas sobre el estatus de su paquete.",
+        titleP3: "Máquina expendedora",
+        desP3: "Autómata sobre una máquina expendedora donde los clientes compran un producto en el sistema y reciben su producto adquirido y su cambio.",
+        titleP4: "Sistema automatizado",
+        desP4: "Sistema web que agiliza las tareas de un Bufete de abogados, además de generar expedientes en un formato establecido.",
+        titleP5: "Convertidor números a letras",
+        desP5: "Prueba final en Cobol donde los números se convierten en palabras para las ventas en un comercio.",
+        titleP6: "Circuito de Contratación SMART POS",
+        desP6: "Colaboré en el proyecto del circuito de contratación de una TPV SMART POS trabajando en el Backend en las arquitecturas APX y ASO.",
+        titlePFinal: "Próximamente",
+        desPFinal: "Nuevos proyectos.",
+        copy: `elaborado por ${FULL_NAME}`,
+        copyBtn: "Copiar",
+        copyEmailTitle: "Copiar correo al portapapeles",
+        copiedToast: `Correo copiado: ${CONTACT_EMAIL}`,
+        badgeWork: "EXPERIENCIA",
+        badgeCert: "ACADEMIA",
+        badgeEdu: "EDUCACIÓN",
+        timelinetitle0: "Indra Sistemas Mexico",
+        timelinetime0: "2024 - actualidad",
+        timelinedes0: "Desarrollador Backend (APX, ASO, Java) en BBVA",
+        timelinetitle1: "Academia MainFrame (Cobol, JCL y DB2)",
+        timelinetime1: "2024",
+        timelinedes1: "Grupo Trade",
+        timelinetitle2: "Ingeniería en Sistemas Computacionales",
+        timelinetime2: "2018-2024",
+        timelinedes2: "Tecnológico de Estudios Superiores de Ecatepec",
+        timelinetitle3: "Técnico en Programación",
+        timelinetime3: "2014-2017",
+        timelinedes3: "Colegio de Estudios Científicos y Tecnológicos del Estado de México"
+      },
+      en: {
+        english: "English",
+        spanish: "Spanish",
+        title: `Hi! I'm ${FULL_NAME}`,
+        subtitle: "Systems engineering",
+        label: "Software development / Backend development",
+        about: "About me",
+        home: "Home",
+        experienceNav: "Experience",
+        experienceTitle: "Experience & Education",
+        stackTitle: "Technologies & Tools",
+        desabout: "Backend-focused software developer with over two years experience working with technologies and tools such as Java, SonarQube, Github, Git, Maven, Mockito, SQL, and Xray.",
+        projects: "Projects",
+        titleP1: "CRUD Management System",
+        desP1: "System program that can do CRUD (create, read, update, delete) in database. Counts with a Login for vendors.",
+        titleP2: "Courier service ROMA",
+        desP2: "Web page about a Courier service with Login for customers that can look up what's the status of their package.",
+        titleP3: "Vending machine",
+        desP3: "Automaton about vending machine where customers buy a product in the system and get their acquired product and their change.",
+        titleP4: "Automate system",
+        desP4: "Web system to speed up tasks in a law firm and moreover generate expedients in an established format.",
+        titleP5: "Numbers to words converter",
+        desP5: "Final test in Cobol where numbers are converted to words for sales in a commerce.",
+        titleP6: "SMART POS Contracting Process",
+        desP6: "Contributed to the SMART POS Contracting workflow project, developing backend services using the APX and ASO architectures.",
+        titlePFinal: "Coming soon",
+        desPFinal: "New projects",
+        copy: `by ${FULL_NAME}`,
+        copyBtn: "Copy",
+        copyEmailTitle: "Copy email to clipboard",
+        copiedToast: `Email copied: ${CONTACT_EMAIL}`,
+        badgeWork: "EXPERIENCE",
+        badgeCert: "ACADEMY",
+        badgeEdu: "EDUCATION",
+        timelinetitle0: "Indra Sistemas Mexico",
+        timelinetime0: "2024 - present",
+        timelinedes0: "Backend Developer (APX, ASO, Java) at BBVA",
+        timelinetitle1: "MainFrame Academy (Cobol, JCL & DB2)",
+        timelinetime1: "2024",
+        timelinedes1: "Grupo Trade",
+        timelinetitle2: "Computational Systems Engineering",
+        timelinetime2: "2018-2024",
+        timelinedes2: "Tecnológico de Estudios Superiores de Ecatepec",
+        timelinetitle3: "Technical in Programation",
+        timelinetime3: "2014-2017",
+        timelinedes3: "Colegio de Estudios Científicos y Tecnológicos del Estado de México"
+      }
+    };
+
+    let currentLang = 'es';
+    let toastTimeout = null;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+
+      // Actualizar todos los nodos con atributo data-i18n
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Actualizar atributos title traducibles
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (dict[key]) {
+          el.setAttribute('title', dict[key]);
+        }
+      });
+
+      // Estilos activos de botones ES / EN
+      const btnEs = document.getElementById('btn-es');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'es') {
+        btnEs.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm transition cursor-pointer";
+        btnEn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer";
+      } else {
+        btnEn.className = "px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-sm transition cursor-pointer";
+        btnEs.className = "px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer";
+      }
+    }
+
+    // Copiar correo al portapapeles con fallback compatible en iframes
+    function copyEmail() {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = CONTACT_EMAIL;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    // Gestión de Tema Oscuro / Claro
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Menú Móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Inicializar en Español por defecto
+    setLanguage('es');
+  </script>
+</body>
+</html>
